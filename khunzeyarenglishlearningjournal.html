@@ -1,0 +1,1047 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Khun Zeyar's English Learning Journal</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #3498db;
+            --secondary: #2c3e50;
+            --accent: #e74c3c;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --success: #2ecc71;
+            --warning: #f39c12;
+            --danger: #e74c3c;
+            --journal-bg: #fff6e6;
+            --vocab-bg: #e6f7ff;
+            --favorite: #ffd700;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #f4f7f9 0%, #e2e8f0 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        
+        h1 {
+            color: var(--secondary);
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            color: #7f8c8d;
+            font-size: 1.2rem;
+        }
+        
+        .tabs {
+            display: flex;
+            margin-bottom: 20px;
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        
+        .tab {
+            flex: 1;
+            padding: 15px;
+            text-align: center;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            border-bottom: 3px solid transparent;
+        }
+        
+        .tab.active {
+            border-bottom: 3px solid var(--primary);
+            color: var(--primary);
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        .app-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        
+        @media (max-width: 900px) {
+            .app-container {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .panel {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .journal-panel {
+            background-color: var(--journal-bg);
+        }
+        
+        .vocab-panel {
+            background-color: var(--vocab-bg);
+        }
+        
+        h2 {
+            color: var(--secondary);
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--primary);
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: var(--secondary);
+        }
+        
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-family: inherit;
+            font-size: 1rem;
+        }
+        
+        textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+        
+        button {
+            background-color: var(--primary);
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        
+        button:hover {
+            background-color: var(--secondary);
+            transform: translateY(-2px);
+        }
+        
+        .btn-danger {
+            background-color: var(--danger);
+        }
+        
+        .btn-warning {
+            background-color: var(--warning);
+        }
+        
+        .btn-favorite {
+            background-color: var(--favorite);
+            color: #333;
+        }
+        
+        .entry {
+            border-bottom: 1px solid #eee;
+            padding: 15px;
+            transition: all 0.3s ease;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            position: relative;
+            cursor: pointer;
+        }
+        
+        .journal-entry {
+            background-color: var(--journal-bg);
+            border-left: 4px solid var(--warning);
+        }
+        
+        .journal-entry.favorite {
+            border-left: 4px solid var(--favorite);
+            background-color: #fffaf0;
+        }
+        
+        .journal-entry.expanded {
+            padding: 20px;
+            margin: 15px 0;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+            z-index: 10;
+        }
+        
+        .vocab-entry {
+            background-color: var(--vocab-bg);
+            border-left: 4px solid var(--primary);
+        }
+        
+        .vocab-entry.expanded {
+            padding: 20px;
+            margin: 15px 0;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+            z-index: 10;
+        }
+        
+        .entry:hover {
+            background-color: #f9f9f9;
+            transform: translateX(5px);
+        }
+        
+        .entry-content {
+            max-height: 100px;
+            overflow: hidden;
+            transition: max-height 0.5s ease;
+        }
+        
+        .entry.expanded .entry-content {
+            max-height: 1000px;
+        }
+        
+        .read-more {
+            color: var(--primary);
+            font-size: 0.9rem;
+            margin-top: 10px;
+            display: inline-block;
+            font-weight: bold;
+        }
+        
+        .word {
+            font-size: 1.4rem;
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+        
+        .translation {
+            font-weight: bold;
+            color: var(--accent);
+            margin-bottom: 5px;
+            padding: 8px;
+            background: rgba(231, 76, 60, 0.1);
+            border-radius: 4px;
+        }
+        
+        .example {
+            font-style: italic;
+            color: #7f8c8d;
+            margin-bottom: 10px;
+        }
+        
+        .date {
+            font-size: 0.85rem;
+            color: #95a5a6;
+        }
+        
+        .entry-actions {
+            margin-top: 10px;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        
+        .burmese-text {
+            font-family: 'Myanmar Text', 'Padauk', sans-serif;
+            font-size: 1.2rem;
+            color: var(--dark);
+            margin-top: 10px;
+            line-height: 1.8;
+        }
+        
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 20px;
+            text-align: center;
+        }
+        
+        .stat {
+            padding: 15px;
+        }
+        
+        .stat-number {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--primary);
+        }
+        
+        .stat-label {
+            font-size: 0.9rem;
+            color: #7f8c8d;
+        }
+        
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255,255,255,.3);
+            border-radius: 50%;
+            border-top-color: #fff;
+            animation: spin 1s ease-in-out infinite;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 15px 20px;
+            background: var(--success);
+            color: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            transform: translateX(100%);
+            transition: transform 0.3s ease;
+            z-index: 1000;
+        }
+        
+        .notification.show {
+            transform: translateX(0);
+        }
+        
+        .notification.error {
+            background: var(--danger);
+        }
+        
+        .dictionary-result {
+            margin-top: 20px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            border-left: 4px solid var(--primary);
+        }
+        
+        .definition {
+            margin-bottom: 10px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .part-of-speech {
+            font-style: italic;
+            color: #7f8c8d;
+            margin-right: 10px;
+        }
+        
+        .edit-form {
+            display: none;
+            margin-top: 15px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+        
+        .edit-form.active {
+            display: block;
+        }
+        
+        .synonym {
+            display: inline-block;
+            background-color: #e6f7ff;
+            padding: 4px 8px;
+            margin: 4px;
+            border-radius: 4px;
+            font-size: 0.9rem;
+        }
+        
+        .dictionary-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        
+        .phonetic {
+            color: #7f8c8d;
+            font-style: italic;
+        }
+        
+        .favorite-star {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            color: var(--favorite);
+            font-size: 1.2rem;
+            cursor: pointer;
+        }
+        
+        .sort-controls {
+            margin-bottom: 15px;
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+        
+        .sort-controls select {
+            width: auto;
+        }
+        
+        .vocab-sort-controls {
+            margin-bottom: 15px;
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+        
+        .vocab-sort-controls select {
+            width: auto;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Khun Zeyar's English Learning Journal</h1>
+            <p class="subtitle">Practice writing and build your vocabulary</p>
+        </header>
+        
+        <div class="tabs">
+            <div class="tab active" data-tab="journal">Journal Entries</div>
+            <div class="tab" data-tab="vocabulary">Vocabulary Builder</div>
+        </div>
+        
+        <div class="tab-content active" id="journal-tab">
+            <div class="app-container">
+                <div class="panel journal-panel">
+                    <h2><i class="fas fa-pencil-alt"></i> New Journal Entry</h2>
+                    <form id="journal-form">
+                        <div class="form-group">
+                            <label for="journal-title">Title:</label>
+                            <input type="text" id="journal-title" required placeholder="Entry Title">
+                        </div>
+                        <div class="form-group">
+                            <label for="journal-content">Your Thoughts (in English):</label>
+                            <textarea id="journal-content" required placeholder="Write about your day, your thoughts, or practice English writing here..."></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="burmese-content">Your Thoughts (in Burmese):</label>
+                            <textarea id="burmese-content" placeholder="Write the Burmese version of your thoughts here..."></textarea>
+                        </div>
+                        <button type="submit"><i class="fas fa-save"></i> Save Journal Entry</button>
+                    </form>
+                </div>
+                
+                <div class="panel">
+                    <h2><i class="fas fa-book-open"></i> Your Journal Entries</h2>
+                    <div class="sort-controls">
+                        <label for="sort-entries">Sort by:</label>
+                        <select id="sort-entries">
+                            <option value="favorite">Favorite First</option>
+                            <option value="alphabetical">Alphabetical (A-Z)</option>
+                            <option value="reverse-alphabetical">Alphabetical (Z-A)</option>
+                            <option value="newest">Newest First</option>
+                            <option value="oldest">Oldest First</option>
+                        </select>
+                    </div>
+                    <div id="journal-entries-list">
+                        <p class="no-entries">No journal entries yet. Start by writing something!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="tab-content" id="vocabulary-tab">
+            <div class="app-container">
+                <div class="panel vocab-panel">
+                    <h2><i class="fas fa-plus-circle"></i> Add New Vocabulary</h2>
+                    <form id="vocab-form">
+                        <div class="form-group">
+                            <label for="english-word">English Word:</label>
+                            <input type="text" id="english-word" required placeholder="e.g., Perseverance">
+                        </div>
+                        <div class="form-group">
+                            <label for="burmese-meaning">Burmese Meaning:</label>
+                            <input type="text" id="burmese-meaning" required placeholder="Burmese translation">
+                        </div>
+                        <div class="form-group">
+                            <label for="example-sentence">Example Sentence:</label>
+                            <textarea id="example-sentence" placeholder="e.g., Learning a language requires perseverance."></textarea>
+                        </div>
+                        <button type="submit"><i class="fas fa-save"></i> Save to Vocabulary</button>
+                    </form>
+                    
+                    <div class="dictionary-result">
+                        <h3><i class="fas fa-book"></i> English Dictionary & Thesaurus</h3>
+                        <div class="form-group">
+                            <input type="text" id="dictionary-search" placeholder="Enter an English word to look up">
+                        </div>
+                        <button id="dictionary-search-btn"><i class="fas fa-search"></i> Look Up</button>
+                        <div id="dictionary-results">
+                            <p>Word information will appear here...</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="panel">
+                    <h2><i class="fas fa-list-alt"></i> Your Vocabulary List</h2>
+                    <div class="vocab-sort-controls">
+                        <label for="sort-vocab">Sort by:</label>
+                        <select id="sort-vocab">
+                            <option value="alphabetical">Alphabetical (A-Z)</option>
+                            <option value="reverse-alphabetical">Alphabetical (Z-A)</option>
+                            <option value="newest">Newest First</option>
+                            <option value="oldest">Oldest First</option>
+                        </select>
+                    </div>
+                    <div id="vocab-list">
+                        <p class="no-entries">No vocabulary entries yet. Add some words to get started!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="stats">
+            <div class="stat">
+                <div class="stat-number" id="journal-count">0</div>
+                <div class="stat-label">Journal Entries</div>
+            </div>
+            <div class="stat">
+                <div class="stat-number" id="vocab-count">0</div>
+                <div class="stat-label">Vocabulary Words</div>
+            </div>
+            <div class="stat">
+                <div class="stat-number" id="favorite-count">0</div>
+                <div class="stat-label">Favorites</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="notification" id="notification">Entry saved successfully!</div>
+
+    <script>
+        // Main application code
+        document.addEventListener('DOMContentLoaded', function() {
+            // DOM elements
+            const tabs = document.querySelectorAll('.tab');
+            const tabContents = document.querySelectorAll('.tab-content');
+            const journalForm = document.getElementById('journal-form');
+            const vocabForm = document.getElementById('vocab-form');
+            const journalEntriesList = document.getElementById('journal-entries-list');
+            const vocabList = document.getElementById('vocab-list');
+            const dictionarySearch = document.getElementById('dictionary-search');
+            const dictionarySearchBtn = document.getElementById('dictionary-search-btn');
+            const dictionaryResults = document.getElementById('dictionary-results');
+            const notification = document.getElementById('notification');
+            const sortSelect = document.getElementById('sort-entries');
+            const vocabSortSelect = document.getElementById('sort-vocab');
+            
+            // Data storage
+            let journalEntries = JSON.parse(localStorage.getItem('khunZeyarJournalEntries')) || [];
+            let vocabulary = JSON.parse(localStorage.getItem('khunZeyarVocabulary')) || [];
+            let editJournalId = null;
+            let editVocabId = null;
+            let expandedEntryId = null;
+            let expandedVocabId = null;
+            
+            // Initialize the app
+            updateStats();
+            loadJournalEntries();
+            loadVocabulary();
+            
+            // Tab functionality
+            tabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    const tabId = tab.getAttribute('data-tab');
+                    
+                    // Update active tab
+                    tabs.forEach(t => t.classList.remove('active'));
+                    tab.classList.add('active');
+                    
+                    // Show active tab content
+                    tabContents.forEach(content => {
+                        content.classList.remove('active');
+                        if (content.id === `${tabId}-tab`) {
+                            content.classList.add('active');
+                        }
+                    });
+                });
+            });
+            
+            // Sort functionality
+            sortSelect.addEventListener('change', loadJournalEntries);
+            vocabSortSelect.addEventListener('change', loadVocabulary);
+            
+            // Journal form submission
+            journalForm.addEventListener('submit', function(event) {
+                event.preventDefault();
+                
+                const title = document.getElementById('journal-title').value;
+                const content = document.getElementById('journal-content').value;
+                const burmeseContent = document.getElementById('burmese-content').value;
+                const dateAdded = new Date().toLocaleDateString('en-US', { 
+                    year: 'numeric', 
+                    month: 'long', 
+                    day: 'numeric',
+                    hour: '2-digit',
+                    minute: '2-digit'
+                });
+                
+                if (editJournalId) {
+                    // Update existing entry
+                    const index = journalEntries.findIndex(entry => entry.id === editJournalId);
+                    if (index !== -1) {
+                        journalEntries[index] = {
+                            id: editJournalId,
+                            title: title,
+                            content: content,
+                            burmeseContent: burmeseContent,
+                            date: dateAdded,
+                            favorite: journalEntries[index].favorite || false
+                        };
+                    }
+                    editJournalId = null;
+                    document.querySelector('.journal-panel button').innerHTML = '<i class="fas fa-save"></i> Save Journal Entry';
+                } else {
+                    // Create new entry
+                    const newEntry = {
+                        id: Date.now(),
+                        title: title,
+                        content: content,
+                        burmeseContent: burmeseContent,
+                        date: dateAdded,
+                        favorite: false
+                    };
+                    
+                    journalEntries.push(newEntry);
+                }
+                
+                localStorage.setItem('khunZeyarJournalEntries', JSON.stringify(journalEntries));
+                loadJournalEntries();
+                updateStats();
+                journalForm.reset();
+                
+                showNotification('Journal entry saved successfully!');
+            });
+            
+            // Vocabulary form submission
+            vocabForm.addEventListener('submit', function(event) {
+                event.preventDefault();
+                
+                const word = document.getElementById('english-word').value;
+                const burmeseMeaning = document.getElementById('burmese-meaning').value;
+                const example = document.getElementById('example-sentence').value;
+                const dateAdded = new Date().toLocaleDateString('en-US', { 
+                    year: 'numeric', 
+                    month: 'long', 
+                    day: 'numeric'
+                });
+                
+                if (editVocabId) {
+                    // Update existing entry
+                    const index = vocabulary.findIndex(item => item.id === editVocabId);
+                    if (index !== -1) {
+                        vocabulary[index] = {
+                            id: editVocabId,
+                            word: word,
+                            burmeseMeaning: burmeseMeaning,
+                            example: example,
+                            date: dateAdded
+                        };
+                    }
+                    editVocabId = null;
+                    document.querySelector('.vocab-panel button').innerHTML = '<i class="fas fa-save"></i> Save to Vocabulary';
+                } else {
+                    // Create new entry
+                    const newVocab = {
+                        id: Date.now(),
+                        word: word,
+                        burmeseMeaning: burmeseMeaning,
+                        example: example,
+                        date: dateAdded
+                    };
+                    
+                    vocabulary.push(newVocab);
+                }
+                
+                localStorage.setItem('khunZeyarVocabulary', JSON.stringify(vocabulary));
+                loadVocabulary();
+                updateStats();
+                vocabForm.reset();
+                
+                showNotification('Vocabulary word saved successfully!');
+            });
+            
+            // Dictionary search
+            dictionarySearchBtn.addEventListener('click', function() {
+                const word = dictionarySearch.value.trim();
+                if (!word) {
+                    showNotification('Please enter a word to search', true);
+                    return;
+                }
+                
+                dictionarySearchBtn.innerHTML = '<span class="loading"></span> Searching...';
+                dictionarySearchBtn.disabled = true;
+                
+                // Use Free Dictionary API
+                fetch(`https://api.dictionaryapi.dev/api/v2/entries/en/${word}`)
+                    .then(response => {
+                        if (!response.ok) {
+                            throw new Error('Word not found');
+                        }
+                        return response.json();
+                    })
+                    .then(data => {
+                        displayDictionaryResults(data);
+                        dictionarySearchBtn.innerHTML = '<i class="fas fa-search"></i> Look Up';
+                        dictionarySearchBtn.disabled = false;
+                    })
+                    .catch(error => {
+                        dictionaryResults.innerHTML = `
+                            <p class="error">${error.message}. Please try another word.</p>
+                            <p>Suggested words: perseverance, language, practice, learn</p>
+                        `;
+                        dictionarySearchBtn.innerHTML = '<i class="fas fa-search"></i> Look Up';
+                        dictionarySearchBtn.disabled = false;
+                    });
+            });
+            
+            // Display dictionary results
+            function displayDictionaryResults(data) {
+                const wordData = data[0];
+                let html = `
+                    <div class="dictionary-header">
+                        <h3>${wordData.word}</h3>
+                        <span class="phonetic">${wordData.phonetic || ''}</span>
+                    </div>
+                `;
+                
+                wordData.meanings.forEach(meaning => {
+                    html += `
+                        <div class="definition">
+                            <span class="part-of-speech">${meaning.partOfSpeech}</span>
+                            <p>${meaning.definitions[0].definition}</p>
+                    `;
+                    
+                    if (meaning.definitions[0].example) {
+                        html += `<p class="example">Example: ${meaning.definitions[0].example}</p>`;
+                    }
+                    
+                    if (meaning.synonyms && meaning.synonyms.length > 0) {
+                        html += `<p><strong>Synonyms:</strong> `;
+                        meaning.synonyms.slice(0, 5).forEach(synonym => {
+                            html += `<span class="synonym">${synonym}</span>`;
+                        });
+                        html += `</p>`;
+                    }
+                    
+                    html += `</div>`;
+                });
+                
+                dictionaryResults.innerHTML = html;
+            }
+            
+            // Load journal entries
+            function loadJournalEntries() {
+                if (journalEntries.length === 0) {
+                    journalEntriesList.innerHTML = '<p class="no-entries">No journal entries yet. Start by writing something!</p>';
+                    return;
+                }
+                
+                // Sort entries based on selected option
+                const sortOption = sortSelect.value;
+                let sortedEntries = [...journalEntries];
+                
+                switch(sortOption) {
+                    case 'favorite':
+                        sortedEntries.sort((a, b) => {
+                            if (a.favorite && !b.favorite) return -1;
+                            if (!a.favorite && b.favorite) return 1;
+                            return a.title.localeCompare(b.title);
+                        });
+                        break;
+                    case 'alphabetical':
+                        sortedEntries.sort((a, b) => a.title.localeCompare(b.title));
+                        break;
+                    case 'reverse-alphabetical':
+                        sortedEntries.sort((a, b) => b.title.localeCompare(a.title));
+                        break;
+                    case 'newest':
+                        sortedEntries.sort((a, b) => new Date(b.date) - new Date(a.date));
+                        break;
+                    case 'oldest':
+                        sortedEntries.sort((a, b) => new Date(a.date) - new Date(b.date));
+                        break;
+                }
+                
+                let html = '';
+                sortedEntries.forEach(entry => {
+                    const isExpanded = expandedEntryId === entry.id;
+                    const isLongContent = entry.content.length > 200 || (entry.burmeseContent && entry.burmeseContent.length > 100);
+                    
+                    html += `
+                        <div class="entry journal-entry ${entry.favorite ? 'favorite' : ''} ${isExpanded ? 'expanded' : ''}" data-id="${entry.id}">
+                            ${entry.favorite ? '<i class="fas fa-star favorite-star"></i>' : '<i class="far fa-star favorite-star"></i>'}
+                            <h3>${entry.title}</h3>
+                            <p class="date">${entry.date}</p>
+                            <div class="entry-content">
+                                <p>${entry.content}</p>
+                                ${entry.burmeseContent ? `<div class="burmese-text">${entry.burmeseContent}</div>` : ''}
+                            </div>
+                            ${isLongContent && !isExpanded ? '<span class="read-more">Read more...</span>' : ''}
+                            <div class="entry-actions">
+                                <button class="btn-toggle-favorite" data-id="${entry.id}">
+                                    <i class="fas ${entry.favorite ? 'fa-star' : 'fa-star'}"></i> 
+                                    ${entry.favorite ? 'Unfavorite' : 'Favorite'}
+                                </button>
+                                <button class="btn-edit-journal" data-id="${entry.id}"><i class="fas fa-edit"></i> Edit</button>
+                                <button class="btn-delete-journal" data-id="${entry.id}"><i class="fas fa-trash"></i> Delete</button>
+                            </div>
+                        </div>
+                    `;
+                });
+                
+                journalEntriesList.innerHTML = html;
+                
+                // Add event listeners for entry expansion
+                document.querySelectorAll('.journal-entry').forEach(entry => {
+                    entry.addEventListener('click', function(e) {
+                        // Don't expand if clicking on action buttons
+                        if (e.target.tagName === 'BUTTON' || e.target.closest('button') || 
+                            e.target.classList.contains('favorite-star')) {
+                            return;
+                        }
+                        
+                        const id = parseInt(this.getAttribute('data-id'));
+                        
+                        if (expandedEntryId === id) {
+                            expandedEntryId = null;
+                        } else {
+                            expandedEntryId = id;
+                        }
+                        
+                        loadJournalEntries();
+                    });
+                });
+                
+                // Add event listeners for favorite buttons
+                document.querySelectorAll('.btn-toggle-favorite').forEach(btn => {
+                    btn.addEventListener('click', function(e) {
+                        e.stopPropagation();
+                        const id = parseInt(this.getAttribute('data-id'));
+                        const entry = journalEntries.find(entry => entry.id === id);
+                        
+                        if (entry) {
+                            entry.favorite = !entry.favorite;
+                            localStorage.setItem('khunZeyarJournalEntries', JSON.stringify(journalEntries));
+                            loadJournalEntries();
+                            updateStats();
+                            showNotification(entry.favorite ? 'Added to favorites!' : 'Removed from favorites!');
+                        }
+                    });
+                });
+                
+                // Add event listeners for edit buttons
+                document.querySelectorAll('.btn-edit-journal').forEach(btn => {
+                    btn.addEventListener('click', function(e) {
+                        e.stopPropagation();
+                        const id = parseInt(this.getAttribute('data-id'));
+                        const entry = journalEntries.find(entry => entry.id === id);
+                        
+                        if (entry) {
+                            document.getElementById('journal-title').value = entry.title;
+                            document.getElementById('journal-content').value = entry.content;
+                            document.getElementById('burmese-content').value = entry.burmeseContent || '';
+                            editJournalId = id;
+                            expandedEntryId = null;
+                            document.querySelector('.journal-panel button').innerHTML = '<i class="fas fa-save"></i> Update Journal Entry';
+                            
+                            // Scroll to form
+                            document.querySelector('.journal-panel').scrollIntoView({ behavior: 'smooth' });
+                        }
+                    });
+                });
+                
+                // Add event listeners for delete buttons
+                document.querySelectorAll('.btn-delete-journal').forEach(btn => {
+                    btn.addEventListener('click', function(e) {
+                        e.stopPropagation();
+                        const id = parseInt(this.getAttribute('data-id'));
+                        if (confirm('Are you sure you want to delete this journal entry?')) {
+                            journalEntries = journalEntries.filter(entry => entry.id !== id);
+                            localStorage.setItem('khunZeyarJournalEntries', JSON.stringify(journalEntries));
+                            if (expandedEntryId === id) expandedEntryId = null;
+                            loadJournalEntries();
+                            updateStats();
+                            showNotification('Journal entry deleted successfully!');
+                        }
+                    });
+                });
+            }
+            
+            // Load vocabulary
+            function loadVocabulary() {
+                if (vocabulary.length === 0) {
+                    vocabList.innerHTML = '<p class="no-entries">No vocabulary entries yet. Add some words to get started!</p>';
+                    return;
+                }
+                
+                // Sort vocabulary based on selected option
+                const sortOption = vocabSortSelect.value;
+                let sortedVocab = [...vocabulary];
+                
+                switch(sortOption) {
+                    case 'alphabetical':
+                        sortedVocab.sort((a, b) => a.word.localeCompare(b.word));
+                        break;
+                    case 'reverse-alphabetical':
+                        sortedVocab.sort((a, b) => b.word.localeCompare(a.word));
+                        break;
+                    case 'newest':
+                        sortedVocab.sort((a, b) => new Date(b.date) - new Date(a.date));
+                        break;
+                    case 'oldest':
+                        sortedVocab.sort((a, b) => new Date(a.date) - new Date(b.date));
+                        break;
+                }
+                
+                let html = '';
+                sortedVocab.forEach(item => {
+                    const isExpanded = expandedVocabId === item.id;
+                    const hasExample = item.example && item.example.length > 0;
+                    const isLongExample = hasExample && item.example.length > 100;
+                    
+                    html += `
+                        <div class="entry vocab-entry ${isExpanded ? 'expanded' : ''}" data-id="${item.id}">
+                            <div class="word">${item.word}</div>
+                            <div class="translation">${item.burmeseMeaning}</div>
+                            <div class="entry-content">
+                                ${hasExample ? `<p class="example">Example: ${item.example}</p>` : ''}
+                            </div>
+                            ${isLongExample && !isExpanded ? '<span class="read-more">Read more...</span>' : ''}
+                            <p class="date">Added: ${item.date}</p>
+                            <div class="entry-actions">
+                                <button class="btn-edit-vocab" data-id="${item.id}"><i class="fas fa-edit"></i> Edit</button>
+                                <button class="btn-delete-vocab" data-id="${item.id}"><i class="fas fa-trash"></i> Delete</button>
+                            </div>
+                        </div>
+                    `;
+                });
+                
+                vocabList.innerHTML = html;
+                
+                // Add event listeners for vocabulary entry expansion
+                document.querySelectorAll('.vocab-entry').forEach(entry => {
+                    entry.addEventListener('click', function(e) {
+                        // Don't expand if clicking on action buttons
+                        if (e.target.tagName === 'BUTTON' || e.target.closest('button')) {
+                            return;
+                        }
+                        
+                        const id = parseInt(this.getAttribute('data-id'));
+                        
+                        if (expandedVocabId === id) {
+                            expandedVocabId = null;
+                        } else {
+                            expandedVocabId = id;
+                        }
+                        
+                        loadVocabulary();
+                    });
+                });
+                
+                // Add event listeners for edit and delete buttons
+                document.querySelectorAll('.btn-edit-vocab').forEach(btn => {
+                    btn.addEventListener('click', function(e) {
+                        e.stopPropagation();
+                        const id = parseInt(this.getAttribute('data-id'));
+                        const item = vocabulary.find(item => item.id === id);
+                        
+                        if (item) {
+                            document.getElementById('english-word').value = item.word;
+                            document.getElementById('burmese-meaning').value = item.burmeseMeaning;
+                            document.getElementById('example-sentence').value = item.example || '';
+                            editVocabId = id;
+                            expandedVocabId = null;
+                            document.querySelector('.vocab-panel button').innerHTML = '<i class="fas fa-save"></i> Update Vocabulary';
+                            
+                            // Scroll to form
+                            document.querySelector('.vocab-panel').scrollIntoView({ behavior: 'smooth' });
+                        }
+                    });
+                });
+                
+                document.querySelectorAll('.btn-delete-vocab').forEach(btn => {
+                    btn.addEventListener('click', function(e) {
+                        e.stopPropagation();
+                        const id = parseInt(this.getAttribute('data-id'));
+                        if (confirm('Are you sure you want to delete this vocabulary word?')) {
+                            vocabulary = vocabulary.filter(item => item.id !== id);
+                            localStorage.setItem('khunZeyarVocabulary', JSON.stringify(vocabulary));
+                            if (expandedVocabId === id) expandedVocabId = null;
+                            loadVocabulary();
+                            updateStats();
+                            showNotification('Vocabulary word deleted successfully!');
+                        }
+                    });
+                });
+            }
+            
+            // Update statistics
+            function updateStats() {
+                document.getElementById('journal-count').textContent = journalEntries.length;
+                document.getElementById('vocab-count').textContent = vocabulary.length;
+                const favoriteCount = journalEntries.filter(entry => entry.favorite).length;
+                document.getElementById('favorite-count').textContent = favoriteCount;
+            }
+            
+            // Show notification
+            function showNotification(message, isError = false) {
+                notification.textContent = message;
+                notification.className = 'notification';
+                if (isError) {
+                    notification.classList.add('error');
+                }
+                notification.classList.add('show');
+                
+                setTimeout(() => {
+                    notification.classList.remove('show');
+                }, 3000);
+            }
+        });
+    </script>
+</body>
+</html>
